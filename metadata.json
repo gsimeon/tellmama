@@ -1,0 +1,6 @@
+{
+  "name": "MAMA",
+  "description": "Maternal Access, Monitoring & Action - A voice-first maternal intake, routing, and referral assistant for African code-switched speech.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
