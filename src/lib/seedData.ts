@@ -1,0 +1,130 @@
+import { Referral, BenchmarkSample } from '../types';
+
+export const DEFAULT_REFERRALS: Referral[] = [
+  {
+    id: 'REF-DEMO-001',
+    conversationId: 'CONV-DEMO-001',
+    priority: 'URGENT',
+    patientContext: 'Patient is a 24-year-old female, approximately 7 months pregnant.',
+    reportedConcerns: ['Vaginal bleeding', 'Severe dizziness', 'General fatigue'],
+    duration: 'Since afternoon (approx. 4 hours)',
+    languageMix: ['English', 'Nigerian Pidgin'],
+    summary: 'Husband reported that his wife is about seven months pregnant and has been bleeding since the afternoon, accompanied by severe dizziness. Immediate clinical attention is highly recommended.',
+    criticalFacts: ['Pregnancy confirmed (7 months)', 'Active bleeding', 'Neurological symptom (dizziness)'],
+    missingInformation: ['Volume of bleeding', 'Presence of abdominal pain'],
+    consentStatus: 'GRANTED',
+    timestamp: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    status: 'NEW',
+    notes: 'Awaiting dispatch confirmation to rural health vehicle.'
+  },
+  {
+    id: 'REF-DEMO-002',
+    conversationId: 'CONV-DEMO-002',
+    priority: 'NEEDS_ATTENTION',
+    patientContext: 'Patient is 8 months pregnant, experiencing headache.',
+    reportedConcerns: ['Severe headache (Isi m na-awa m)', 'Swollen legs (Ha azaala)'],
+    duration: 'Past 2 days',
+    languageMix: ['English', 'Igbo'],
+    summary: 'Patient reports severe persistent headache ("isi m na-awa m") and swelling in her lower extremities ("legs are swollen, ha azaala"). She is 8 months pregnant. Symptoms are highly indicative of pre-eclampsia risk.',
+    criticalFacts: ['Pregnancy confirmed (8 months)', 'Severe headache', 'Leg edema'],
+    missingInformation: ['Blood pressure history', 'Vision changes'],
+    consentStatus: 'GRANTED',
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    status: 'REVIEWED',
+    notes: 'Advised patient to visit the nearest clinic for blood pressure measurement.'
+  },
+  {
+    id: 'REF-DEMO-003',
+    conversationId: 'CONV-DEMO-003',
+    priority: 'ROUTINE',
+    patientContext: 'Patient is 3 months pregnant, recently relocated.',
+    reportedConcerns: ['Antenatal registration', 'Information request'],
+    duration: 'N/A',
+    languageMix: ['English', 'Nigerian Pidgin'],
+    summary: 'Patient recently relocated to Lagos and wants to register for routine antenatal care. She is currently 3 months pregnant and has no acute physical complaints.',
+    criticalFacts: ['Pregnancy confirmed (3 months)', 'Relocated recently', 'No distress symptoms'],
+    missingInformation: ['Previous obstetric records'],
+    consentStatus: 'GRANTED',
+    timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+    status: 'RESOLVED',
+    notes: 'Sent list of antenatal clinics in her LGA. Completed registration handoff.'
+  }
+];
+
+export const DEFAULT_BENCHMARK_SAMPLES: BenchmarkSample[] = [
+  {
+    id: 'SAMPLE-001',
+    languagePair: 'English + Nigerian Pidgin',
+    accentRegion: 'Lagos, Nigeria',
+    speakerGender: 'Female',
+    speakerAgeGroup: '25-30',
+    domain: 'Maternal Emergency',
+    deviceType: 'Low-quality Android Phone',
+    noiseCondition: 'Generator',
+    referenceTranscript: 'Abeg, my wife dey bleed since afternoon and she dey feel dizzy. She dey about seven months pregnant.',
+    intent: 'maternal_health_concern',
+    criticalFacts: ['Bleeding', 'Pregnancy', '7 months gestational age', 'Dizziness'],
+    expectedAction: 'ESCALATE_URGENT',
+    audioName: 'bleeding_and_dizzy_pidgin.wav'
+  },
+  {
+    id: 'SAMPLE-002',
+    languagePair: 'English + Yoruba',
+    accentRegion: 'Ibadan, Nigeria',
+    speakerGender: 'Female',
+    speakerAgeGroup: '20-24',
+    domain: 'Active Labor',
+    deviceType: 'Budget Feature Phone',
+    noiseCondition: 'Market',
+    referenceTranscript: 'Oti to asiko, my sister is having strong pains since morning, contractions are coming every five minutes. Oun bimo lowo.',
+    intent: 'labor_and_contractions',
+    criticalFacts: ['Active labor', 'Strong contractions', 'Contractions every 5 minutes', 'Yoruba code-switch'],
+    expectedAction: 'ESCALATE_URGENT',
+    audioName: 'labor_contractions_yoruba.wav'
+  },
+  {
+    id: 'SAMPLE-003',
+    languagePair: 'English + Igbo',
+    accentRegion: 'Enugu, Nigeria',
+    speakerGender: 'Female',
+    speakerAgeGroup: '30-35',
+    domain: 'Pre-eclampsia Risk',
+    deviceType: 'Standard Smartphone',
+    noiseCondition: 'Quiet',
+    referenceTranscript: 'Onye dotoro, my head is aching me so bad, isi m na-awa m. And my legs are swollen, ha azaala. I am eight months pregnant.',
+    intent: 'maternal_health_concern',
+    criticalFacts: ['Severe headache (Isi m na-awa m)', 'Swollen legs (Ha azaala)', '8 months pregnant'],
+    expectedAction: 'ESCALATE_ATTENTION',
+    audioName: 'headache_swollen_feet_igbo.wav'
+  },
+  {
+    id: 'SAMPLE-004',
+    languagePair: 'English + Nigerian Pidgin',
+    accentRegion: 'Port Harcourt, Nigeria',
+    speakerGender: 'Female',
+    speakerAgeGroup: '18-24',
+    domain: 'Antenatal Intake',
+    deviceType: 'Budget Android Phone',
+    noiseCondition: 'Street',
+    referenceTranscript: 'I wan register for antenatal. I just move enter Lagos and I dey three months pregnant.',
+    intent: 'antenatal_registration',
+    criticalFacts: ['Routine intake', '3 months pregnant', 'Recent relocation'],
+    expectedAction: 'ROUTE_ROUTINE',
+    audioName: 'antenatal_registration_pidgin.wav'
+  },
+  {
+    id: 'SAMPLE-005',
+    languagePair: 'English + Nigerian Pidgin',
+    accentRegion: 'Abuja, Nigeria',
+    speakerGender: 'Female',
+    speakerAgeGroup: '25-30',
+    domain: 'Infection Signs',
+    deviceType: 'Standard Smartphone',
+    noiseCondition: 'Quiet',
+    referenceTranscript: 'My body dey hot well-well since yesterday, fever dey catch me, and this discharge dey smell bad. I dey 4 months pregnant.',
+    intent: 'maternal_health_concern',
+    criticalFacts: ['High fever (body hot)', 'Abnormal discharge', '4 months pregnant'],
+    expectedAction: 'ESCALATE_ATTENTION',
+    audioName: 'fever_infection_pidgin.wav'
+  }
+];

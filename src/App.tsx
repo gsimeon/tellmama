@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { HeartPulse, Mic, Activity, ShieldCheck, Scale, HelpCircle, CornerDownRight, Menu, X, Wifi, WifiOff, RefreshCw, Sun, Moon, CheckCircle, AlertTriangle, Bell, ShieldAlert, Layers, Zap, TrendingUp, Sparkles, Phone } from 'lucide-react';
 import { ConversationState, Referral, BenchmarkSample, BenchmarkResult } from './types';
 import { saveSessionToIndexedDB, getSessionFromIndexedDB, clearSessionFromIndexedDB } from './lib/indexedDB';
+import { DEFAULT_REFERRALS, DEFAULT_BENCHMARK_SAMPLES } from './lib/seedData';
 import LandingView from './components/LandingView';
 import PatientView from './components/PatientView';
 import HealthWorkerDashboard from './components/HealthWorkerDashboard';
@@ -25,8 +26,8 @@ export default function App() {
   });
   const [conversations, setConversations] = useState<ConversationState[]>([]);
   const [activeConversation, setActiveConversation] = useState<ConversationState | null>(null);
-  const [referrals, setReferrals] = useState<Referral[]>([]);
-  const [benchmarkSamples, setBenchmarkSamples] = useState<BenchmarkSample[]>([]);
+  const [referrals, setReferrals] = useState<Referral[]>(DEFAULT_REFERRALS);
+  const [benchmarkSamples, setBenchmarkSamples] = useState<BenchmarkSample[]>(DEFAULT_BENCHMARK_SAMPLES);
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isOnline, setIsOnline] = useState<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
@@ -296,9 +297,12 @@ export default function App() {
       if (res.ok) {
         const data = await res.json();
         setReferrals(data);
+      } else {
+        setReferrals(prev => prev.length > 0 ? prev : DEFAULT_REFERRALS);
       }
     } catch (err) {
-      console.error('Failed to fetch referrals:', err);
+      console.warn('Backend referrals API not reachable, using local fallback:', err);
+      setReferrals(prev => prev.length > 0 ? prev : DEFAULT_REFERRALS);
     }
   };
 
@@ -411,9 +415,12 @@ export default function App() {
       if (res.ok) {
         const data = await res.json();
         setBenchmarkSamples(data);
+      } else {
+        setBenchmarkSamples(prev => prev.length > 0 ? prev : DEFAULT_BENCHMARK_SAMPLES);
       }
     } catch (err) {
-      console.error('Failed to fetch benchmark samples:', err);
+      console.warn('Backend benchmarks API not reachable, using local fallback:', err);
+      setBenchmarkSamples(prev => prev.length > 0 ? prev : DEFAULT_BENCHMARK_SAMPLES);
     }
   };
 
