@@ -555,7 +555,7 @@ export default function HealthWorkerDashboard({
                     height={20} 
                     iconSize={6}
                     iconType="square"
-                    wrapperStyle={{ fontSize: '8px', textTransform: 'uppercase', tracking: '0.1em' }}
+                    wrapperStyle={{ fontSize: '8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}
                   />
                   <Area 
                     type="monotone" 

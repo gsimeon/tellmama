@@ -9,9 +9,15 @@
     <meta property="og:description" content="A voice-first maternal-health intake, routing, and referral assistant for African code-switched speech." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Single Page Apps redirect restoration for GitHub Pages (https://github.com/rafgraph/spa-github-pages) -->
+    <!-- Single Page Apps redirect restoration & trailing slash guard for GitHub Pages -->
     <script type="text/javascript">
       (function(l) {
+        // Enforce trailing slash on GitHub Pages directory URLs so relative paths resolve cleanly
+        if (l.hostname.endsWith('github.io') && !l.pathname.endsWith('/') && !l.pathname.slice(l.pathname.lastIndexOf('/')).includes('.')) {
+          l.replace(l.protocol + '//' + l.host + l.pathname + '/' + l.search + l.hash);
+          return;
+        }
+        // SPA 404 query-string restoration
         if (l.search[1] === '/' ) {
           var decoded = l.search.slice(1).split('&').map(function(s) { 
             return s.replace(/~and~/g, '&');

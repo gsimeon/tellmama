@@ -5,8 +5,13 @@ import fs from 'fs';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const repoName = process.env.GITHUB_REPOSITORY
+    ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/`
+    : '';
+  const basePath = process.env.VITE_BASE_PATH || repoName || './';
+
   return {
-    base: process.env.VITE_BASE_PATH || './',
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
